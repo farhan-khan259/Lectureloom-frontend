@@ -8,6 +8,7 @@ import {
 import { useAuth } from "./store/Auth";
 import { Loading, ErrorState } from "./components/UI";
 import Shell from "./layouts/Shell";
+import AdminShell from "./layouts/AdminShell";
 import Landing from "./pages/Landing";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
@@ -24,13 +25,26 @@ function Protected() {
   if (loading) return <Loading />;
   if (error && error.response?.status !== 401)
     return <ErrorState error={error} retry={() => window.location.reload()} />;
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace />;
+  return user.role === "admin" ? <Navigate to="/admin" replace /> : <Outlet />;
+}
+function ProtectedAdmin() {
+  const { user, loading, error } = useAuth();
+  if (loading) return <Loading />;
+  if (error && error.response?.status !== 401)
+    return <ErrorState error={error} retry={() => window.location.reload()} />;
+  if (!user) return <Navigate to="/admin/login" replace />;
+  return user.role === "admin" ? <Outlet /> : <Navigate to="/dashboard" replace />;
 }
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route
+          path="/admin/login"
+          element={<Auth key="admin-login" mode="admin-login" />}
+        />
         {["login", "register", "forgot-password", "reset-password"].map(
           (mode) => (
             <Route
@@ -59,6 +73,10 @@ export default function App() {
             <Route path="/progress" element={<Progress />} />
             <Route path="/search" element={<GlobalSearch />} />
             <Route path="/settings" element={<Settings />} />
+          </Route>
+        </Route>
+        <Route element={<ProtectedAdmin />}>
+          <Route element={<AdminShell />}>
             <Route path="/admin" element={<Admin />} />
           </Route>
         </Route>

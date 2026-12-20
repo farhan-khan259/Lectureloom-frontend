@@ -19,7 +19,8 @@ export default function Auth({
   const [message, setMessage] = useState('');
   const registerMode = mode === 'register',
     forgot = mode === 'forgot-password',
-    reset = mode === 'reset-password';
+    reset = mode === 'reset-password',
+    adminLogin = mode === 'admin-login';
   const schema = z.object({
     ...(registerMode ? {
       fullName: z.string().min(2, 'Enter your full name.')
@@ -41,11 +42,11 @@ export default function Auth({
   } = useForm({
     resolver: zodResolver(schema)
   });
-  const title = registerMode ? 'A brighter way to study.' : forgot ? 'Let’s get you back in.' : reset ? 'Choose a new password.' : 'Welcome back.';
+  const title = adminLogin ? 'Administrator sign in.' : registerMode ? 'A brighter way to study.' : forgot ? 'Let’s get you back in.' : reset ? 'Choose a new password.' : 'Welcome back.';
   async function submit(values) {
     setError('');
     try {
-      const data = await post(`/auth/${mode}`, {
+      const data = await post(`/auth/${adminLogin ? 'admin-login' : mode}`, {
         ...values,
         ...(reset ? {
           token: params.get('token')
@@ -55,11 +56,11 @@ export default function Auth({
         setMessage('Password updated. You can now sign in.');
       } else {
         setUser(data);
-        navigate(!data.onboarding ? '/onboarding' : '/dashboard');
+        navigate(adminLogin ? '/admin' : !data.onboarding ? '/onboarding' : '/dashboard');
       }
     } catch (e) {
       setError(errorMessage(e));
     }
   }
-  return <div className="auth-page"><section className="auth-story"><Link to="/" className="brand"><span className="brand-mark"><AudioLines /></span>lectureloom.</Link><div><span className="eyebrow">LESS REPLAYING. MORE UNDERSTANDING.</span><h1>Your lectures.<br />A little clearer.</h1><p>Turn hours of recordings into moments of understanding.</p><div className="auth-feature"><BookOpen /><span>One recording. A whole study toolkit.</span></div><ul>{['Search every spoken word', 'Study notes tied to the source', 'Practice until it clicks'].map(t => <li key={t}><Check size={18} />{t}</li>)}</ul></div><small>Built around the way you learn.</small></section><section className="auth-form-wrap"><form className="auth-form" onSubmit={handleSubmit(submit)}><span className="eyebrow">YOUR LEARNING SPACE</span><h1>{title}</h1><p>{registerMode ? 'Create your free workspace and bring your first lecture.' : forgot ? 'We’ll email you a link to reset your password.' : reset ? 'Use at least 10 characters for your new password.' : 'Pick up where your curiosity left off.'}</p>{message ? <div className="success-box">{message}<Link to="/login">Back to sign in</Link></div> : <>{registerMode && <Field label="Full name" error={errors.fullName}><input autoComplete="name" {...register('fullName')} placeholder="Your full name" /></Field>}{!reset && <Field label="Email address" error={errors.email}><input type="email" autoComplete="email" {...register('email')} placeholder="you@university.edu" /></Field>}{!forgot && <Field label="Password" error={errors.password}><input type="password" autoComplete={registerMode || reset ? 'new-password' : 'current-password'} {...register('password')} placeholder={registerMode ? 'At least 10 characters' : 'Enter your password'} /></Field>}{mode === 'login' && <Link className="forgot-link" to="/forgot-password">Forgot password?</Link>}{error && <div role="alert" className="error-box">{error}</div>}<Button busy={isSubmitting} className="full">{registerMode ? 'Create your workspace' : forgot ? 'Send reset link' : reset ? 'Update password' : 'Sign in'}</Button></>}<p className="auth-switch">{registerMode ? <>Already have an account? <Link to="/login">Sign in</Link></> : <>New to Lectureloom? <Link to="/register">Create an account</Link></>}</p><Link className="muted" to="/">Back to home</Link></form></section></div>;
+  return <div className="auth-page"><section className="auth-story"><Link to="/" className="brand"><span className="brand-mark"><AudioLines /></span>lectureloom.</Link><div><span className="eyebrow">LESS REPLAYING. MORE UNDERSTANDING.</span><h1>Your lectures.<br />A little clearer.</h1><p>Turn hours of recordings into moments of understanding.</p><div className="auth-feature"><BookOpen /><span>One recording. A whole study toolkit.</span></div><ul>{['Search every spoken word', 'Study notes tied to the source', 'Practice until it clicks'].map(t => <li key={t}><Check size={18} />{t}</li>)}</ul></div><small>Built around the way you learn.</small></section><section className="auth-form-wrap"><form className="auth-form" onSubmit={handleSubmit(submit)}><span className="eyebrow">{adminLogin ? 'ADMINISTRATOR ACCESS' : 'YOUR LEARNING SPACE'}</span><h1>{title}</h1><p>{adminLogin ? 'Sign in with your administrator credentials to manage Lectureloom.' : registerMode ? 'Create your free workspace and bring your first lecture.' : forgot ? 'We’ll email you a link to reset your password.' : reset ? 'Use at least 10 characters for your new password.' : 'Pick up where your curiosity left off.'}</p>{message ? <div className="success-box">{message}<Link to={adminLogin ? '/admin/login' : '/login'}>Back to sign in</Link></div> : <>{registerMode && <Field label="Full name" error={errors.fullName}><input autoComplete="name" {...register('fullName')} placeholder="Your full name" /></Field>}{!reset && <Field label="Email address" error={errors.email}><input type="email" autoComplete="email" {...register('email')} placeholder="you@university.edu" /></Field>}{!forgot && <Field label="Password" error={errors.password}><input type="password" autoComplete={registerMode || reset ? 'new-password' : 'current-password'} {...register('password')} placeholder={registerMode ? 'At least 10 characters' : 'Enter your password'} /></Field>}{mode === 'login' && <Link className="forgot-link" to="/forgot-password">Forgot password?</Link>}{error && <div role="alert" className="error-box">{error}</div>}<Button busy={isSubmitting} className="full">{registerMode ? 'Create your workspace' : forgot ? 'Send reset link' : reset ? 'Update password' : adminLogin ? 'Sign in as administrator' : 'Sign in'}</Button></>}{!adminLogin && <p className="auth-switch">{registerMode ? <>Already have an account? <Link to="/login">Sign in</Link></> : <>New to Lectureloom? <Link to="/register">Create an account</Link></>}</p>}<Link className="muted" to="/">Back to home</Link></form></section></div>;
 }
