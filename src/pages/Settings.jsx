@@ -1,10 +1,93 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, BookOpen, UploadCloud } from 'lucide-react';
 import { get, put, post, api, remove, errorMessage } from '../api/client';
 import { useAuth } from '../store/Auth';
 import { PageHeader, Button, Field, useToast, QueryState, Badge } from '../components/UI';
+
+function ProfilePicture({
+  user,
+  setUser
+}) {
+  const toast = useToast();
+  const input = useRef(null);
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!file) {
+      setPreview('');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  function chooseFile(event) {
+    const selected = event.currentTarget.files?.[0];
+    if (!selected) {
+      setFile(null);
+      return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(selected.type)) {
+      toast('Choose a JPG, PNG, or WebP image.', 'error');
+      event.currentTarget.value = '';
+      setFile(null);
+      return;
+    }
+    if (selected.size > 2 * 1024 * 1024) {
+      toast('Profile pictures must be 2 MB or smaller.', 'error');
+      event.currentTarget.value = '';
+      setFile(null);
+      return;
+    }
+    setFile(selected);
+  }
+  async function upload() {
+    if (!file) return;
+    setBusy(true);
+    const form = new FormData();
+    form.append('profileImage', file);
+    try {
+      setUser(await post('/auth/me/profile-image', form));
+      setFile(null);
+      if (input.current) input.current.value = '';
+      toast('Your profile picture has been updated.');
+    } catch (e) {
+      toast(errorMessage(e), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function removePicture() {
+    setBusy(true);
+    try {
+      setUser(await remove('/auth/me/profile-image'));
+      setFile(null);
+      if (input.current) input.current.value = '';
+      toast('Your profile picture has been removed.');
+    } catch (e) {
+      toast(errorMessage(e), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <div className="profile-picture-control">
+    <span className="avatar profile-picture-preview">{preview || user.profileImage ? <img src={preview || user.profileImage} alt="" /> : user.fullName.trim().slice(0, 1)}</span>
+    <div className="profile-picture-fields">
+      <Field label="Profile picture">
+        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseFile} />
+      </Field>
+      <p className="profile-picture-help">JPG, PNG, or WebP · up to 2 MB. Your picture is saved to your account.</p>
+      <div className="profile-picture-actions">
+        <Button type="button" busy={busy} disabled={!file} onClick={upload}>Upload picture</Button>
+        {user.profileImage && <Button type="button" variant="secondary" disabled={busy} onClick={removePicture}>Remove</Button>}
+      </div>
+    </div>
+  </div>;
+}
+
 export function Settings() {
   const {
     user,
@@ -20,7 +103,6 @@ export function Settings() {
       const data = await put('/auth/me', {
         fullName: f.get('fullName'),
         email: f.get('email'),
-        profileImage: f.get('profileImage'),
         preferences: {
           language: f.get('language'),
           speed: Number(f.get('speed')),
@@ -35,7 +117,7 @@ export function Settings() {
       setBusy(false);
     }
   }
-  return <><PageHeader eyebrow="MAKE YOURSELF AT HOME" title="Your workspace, your way." text="A few small preferences for a smoother study session." /><form className="panel form-panel" onSubmit={save}><h2>Your profile</h2><div className="form-grid"><Field label="Full name"><input name="fullName" defaultValue={user.fullName} minLength={2} maxLength={100} required /></Field><Field label="Email"><input name="email" type="email" defaultValue={user.email} required /></Field></div><Field label="Profile image URL (optional)"><input name="profileImage" type="url" defaultValue={user.profileImage || ''} placeholder="https://…" /></Field><h2>Learning preferences</h2><div className="form-grid"><Field label="Default recording language"><select name="language" defaultValue={user.preferences?.language || 'auto'}><option value="auto">Detect automatically</option>{[['en', 'English'], ['ur', 'Urdu'], ['hi', 'Hindi'], ['ar', 'Arabic'], ['es', 'Spanish']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Field label="Playback speed"><select name="speed" defaultValue={user.preferences?.speed || 1}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(s => <option value={s} key={s}>{s}×</option>)}</select></Field></div><label className="checkbox-label"><input type="checkbox" name="autoScroll" defaultChecked={user.preferences?.autoScroll} /> Automatically follow the transcript during playback</label><div className="form-actions"><Button busy={busy}>Save preferences</Button></div></form><form className="panel form-panel" onSubmit={async e => {
+  return <><PageHeader eyebrow="MAKE YOURSELF AT HOME" title="Your workspace, your way." text="A few small preferences for a smoother study session." /><form className="panel form-panel" onSubmit={save}><h2>Your profile</h2><div className="form-grid"><Field label="Full name"><input name="fullName" defaultValue={user.fullName} minLength={2} maxLength={100} required /></Field><Field label="Email"><input name="email" type="email" defaultValue={user.email} required /></Field></div><ProfilePicture user={user} setUser={setUser} /><h2>Learning preferences</h2><div className="form-grid"><Field label="Default recording language"><select name="language" defaultValue={user.preferences?.language || 'auto'}><option value="auto">Detect automatically</option>{[['en', 'English'], ['ur', 'Urdu'], ['hi', 'Hindi'], ['ar', 'Arabic'], ['es', 'Spanish']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field><Field label="Playback speed"><select name="speed" defaultValue={user.preferences?.speed || 1}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(s => <option value={s} key={s}>{s}×</option>)}</select></Field></div><label className="checkbox-label"><input type="checkbox" name="autoScroll" defaultChecked={user.preferences?.autoScroll} /> Automatically follow the transcript during playback</label><div className="form-actions"><Button busy={busy}>Save preferences</Button></div></form><form className="panel form-panel" onSubmit={async e => {
       e.preventDefault();
       const form = e.currentTarget;
       const data = Object.fromEntries(new FormData(form));
