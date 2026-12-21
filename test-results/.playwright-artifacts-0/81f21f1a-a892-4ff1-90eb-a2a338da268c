@@ -1,0 +1,23 @@
+[00:00:00] Welcome to this short lecture on operating systems.
+[00:00:03] An operating system manages the hardware and provides services to application programs.
+[00:00:09] A process is a program in execution.
+[00:00:13] Each process has its own address space, which protects its memory from other processes.
+[00:00:19] A thread is a unit of execution within a process.
+[00:00:22] Threads in the same process share memory and resources.
+[00:00:26] The CPU scheduler chooses which ready process runs next.
+[00:00:31] Round Robin scheduling gives each process a fixed time slice.
+[00:00:35] When a time slice expires, the scheduler switches to another ready process.
+[00:00:41] This is called a context switch.
+[00:00:43] A context switch saves the current process state and restores the state of the next process.
+[00:00:49] Virtual memory allows a process to use a logical address space that is separate from physical memory.
+[00:00:55] The memory management unit translates virtual addresses into physical addresses.
+[00:01:01] A page fault happens when a required page is not currently in physical memory.
+[00:01:06] The operating system retrieves the page from storage.
+[00:01:10] A deadlock occurs when processes wait forever for resources held by each other.
+[00:01:15] For necessary conditions for deadlock are mutual exclusion, hold and wait, no preemption and circular wait.
+[00:01:23] Removing any one of these conditions can prevent deadlock.
+[00:01:27] Remember these key ideas.
+[00:01:29] Processes have separate address spaces.
+[00:01:31] Threads share their process memory.
+[00:01:33] Round Robin uses time slices.
+[00:01:35] And virtual memory separates logical addresses from physical memory.

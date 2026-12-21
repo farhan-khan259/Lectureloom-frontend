@@ -73,6 +73,12 @@ function StudySpace({
         quizSize: Number(size),
         difficulty
       });
+      // A completed job may still be cached under this key. Remove it before
+      // opening Processing so the page polls the newly queued regeneration
+      // rather than immediately redirecting on stale `completed` state.
+      cache.removeQueries({
+        queryKey: ['status', id]
+      });
       cache.invalidateQueries();
       navigate(`/lectures/${id}/processing`);
     } catch (e) {

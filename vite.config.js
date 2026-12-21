@@ -26,6 +26,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    globals: true
+    globals: true,
+    // Playwright owns browser specs; Vitest must not execute them in jsdom.
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**']
   }
 });
