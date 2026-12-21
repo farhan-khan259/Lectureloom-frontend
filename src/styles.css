@@ -1404,6 +1404,11 @@ progress::-moz-progress-bar {
   align-items: center;
   margin-bottom: 12px;
 }
+
+.transcript-actions {
+  display: flex;
+  gap: .4rem;
+}
 .transcript-header h2 {
   font-size: 16px;
 }
