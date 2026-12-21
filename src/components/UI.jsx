@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useRef } from 'react';
-import { BookOpen, X, CheckCircle2, AlertCircle, LoaderCircle } from 'lucide-react';
+import { BookOpen, X, CheckCircle2, AlertCircle, LoaderCircle, Moon, Sun } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { errorMessage } from '../api/client';
 const ToastContext = createContext(() => {});
@@ -19,6 +19,22 @@ export function ToastProvider({
   return <ToastContext.Provider value={toast}>{children}<div className="toasts" aria-live="polite">{toasts.map(t => <div key={t.id} className={`toast ${t.kind}`}>{t.kind === 'error' ? <AlertCircle size={19} /> : <CheckCircle2 size={19} />}<span>{t.message}</span><button aria-label="Dismiss notification" onClick={() => setToasts(v => v.filter(x => x.id !== t.id))}><X size={16} /></button></div>)}</div></ToastContext.Provider>;
 }
 export const useToast = () => useContext(ToastContext);
+export function ThemeToggle({
+  showLabel = false,
+  className = ''
+}) {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || localStorage.getItem('theme') || 'light');
+  const nextTheme = theme === 'light' ? 'dark' : 'light';
+  function toggleTheme() {
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('theme', nextTheme);
+  }
+  return <button type="button" className={`${showLabel ? 'theme-button' : 'icon-button theme-toggle'} ${className}`} onClick={toggleTheme} aria-label={`Switch to ${nextTheme} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${nextTheme} mode`}>
+    {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+    {showLabel && <span>{theme === 'light' ? 'Dark' : 'Light'} mode</span>}
+  </button>;
+}
 export function Button({
   children,
   variant = 'primary',

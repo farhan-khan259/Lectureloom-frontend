@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, BookOpen, UploadCloud } from 'lucide-react';
 import { get, put, post, api, remove, errorMessage } from '../api/client';
 import { useAuth } from '../store/Auth';
-import { PageHeader, Button, Field, useToast, QueryState, Badge } from '../components/UI';
+import { PageHeader, Button, Field, useToast, QueryState, Badge, ThemeToggle } from '../components/UI';
 
 function ProfilePicture({
   user,
@@ -146,7 +146,7 @@ export function Onboarding() {
       toast(errorMessage(e), 'error');
     }
   }
-  return <div className="onboarding"><span className="eyebrow">WELCOME TO YOUR STUDY SPACE</span><h1>Let’s make your next<br />lecture a little clearer.</h1><p>Three simple steps. A whole new way to revisit what you learn.</p><div className="onboarding-steps">{[[CheckCircle2, '01', 'You’re in.', 'Your account is ready.'], [BookOpen, '02', 'Make room for a subject.', 'Create your first course.'], [UploadCloud, '03', 'Bring a recording.', 'Upload a lecture and let AI do the first pass.']].map(([Icon, n, title, text]) => <div key={n}><Icon /><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div><Button onClick={() => finish('/courses/new')}>Create my first course</Button><Button variant="ghost" onClick={() => finish('/dashboard')}>I’ll explore first</Button></div>;
+  return <div className="onboarding"><ThemeToggle className="onboarding-theme-toggle" /><span className="eyebrow">WELCOME TO YOUR STUDY SPACE</span><h1>Let’s make your next<br />lecture a little clearer.</h1><p>Three simple steps. A whole new way to revisit what you learn.</p><div className="onboarding-steps">{[[CheckCircle2, '01', 'You’re in.', 'Your account is ready.'], [BookOpen, '02', 'Make room for a subject.', 'Create your first course.'], [UploadCloud, '03', 'Bring a recording.', 'Upload a lecture and let AI do the first pass.']].map(([Icon, n, title, text]) => <div key={n}><Icon /><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div><Button onClick={() => finish('/courses/new')}>Create my first course</Button><Button variant="ghost" onClick={() => finish('/dashboard')}>I’ll explore first</Button></div>;
 }
 export function Admin() {
   const {

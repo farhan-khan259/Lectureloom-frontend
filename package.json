@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --configLoader native",
-    "build": "vite build --configLoader native",
+    "dev": "node init && vite --host 127.0.0.1 --configLoader native",
+    "build": "node init && vite build --configLoader native",
     "preview": "vite preview --host 127.0.0.1 --configLoader native",
     "test": "vitest run --configLoader native",
     "test:e2e": "playwright test"

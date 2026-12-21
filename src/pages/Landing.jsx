@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { AudioLines, FileText, Layers, Play, Search, ClipboardCheck, ChartNoAxesCombined, ShieldCheck, Check, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ThemeToggle } from '../components/UI';
 const features = [[AudioLines, 'Every word, within reach', 'Timestamped transcripts turn a long recording into a searchable conversation.'], [FileText, 'Notes that connect the dots', 'Structured explanations, key definitions and revision points, all in one place.'], [ClipboardCheck, 'Find out what really stuck', 'Lecture-based quizzes with explanations and links back to the source.'], [Layers, 'Small cards. Lasting knowledge.', 'Review concepts at your own pace and track the ones you know.'], [Play, 'Go straight to the explanation', 'Click a sentence or topic and jump to that moment in your recording.'], [ChartNoAxesCombined, 'See your understanding grow', 'Follow quiz performance and find lectures that deserve another look.']];
 export default function Landing() {
-  return <div className="landing"><nav className="landing-nav"><Link to="/" className="brand"><span className="brand-mark"><AudioLines /></span>lectureloom.</Link><div><a href="#how-it-works">How it works</a><Link to="/login">Sign in</Link><Link className="btn primary" to="/register">Get started</Link></div></nav><section className="landing-hero"><motion.div initial={{
+  return <div className="landing"><nav className="landing-nav"><Link to="/" className="brand"><span className="brand-mark"><AudioLines /></span>lectureloom.</Link><div><a href="#how-it-works">How it works</a><Link to="/login">Sign in</Link><ThemeToggle /><Link className="btn primary" to="/register">Get started</Link></div></nav><section className="landing-hero"><motion.div initial={{
         opacity: 0,
         y: 15
       }} animate={{

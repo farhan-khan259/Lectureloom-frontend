@@ -12,9 +12,24 @@
   --muted: #727785;
   --border: #e8e9ef;
   --primary: #6152d6;
+  --primary-contrast: #fff;
   --primary-soft: #efedff;
+  --placeholder: #6c7280;
   --success: #238067;
   --danger: #b94354;
+  --marked: #876411;
+  --banner-bg: #eeecfc;
+  --banner-border: #e6e2fb;
+  --banner-text: #353052;
+  --banner-label: #65529f;
+  --banner-accent: #5e4db0;
+  --banner-muted: #665f7b;
+  --banner-orbit-border: #d7d0f3;
+  --banner-core-bg: #fff;
+  --banner-core-text: #705bbd;
+  --banner-chip-bg: #fff;
+  --banner-chip-border: #fff;
+  --banner-chip-text: #625779;
   --shadow: 0 5px 25px #25304a06;
 }
 :root[data-theme=dark] {
@@ -26,9 +41,24 @@
   --muted: #a3a8b8;
   --border: #343847;
   --primary: #a89afc;
+  --primary-contrast: #211b3c;
   --primary-soft: #33304d;
+  --placeholder: #a3a8b8;
   --success: #73cfb2;
   --danger: #ff94a4;
+  --marked: #f0c967;
+  --banner-bg: #252238;
+  --banner-border: #3d365d;
+  --banner-text: #f0edff;
+  --banner-label: #c2b5ff;
+  --banner-accent: #b6a7ff;
+  --banner-muted: #cbc5dc;
+  --banner-orbit-border: #494263;
+  --banner-core-bg: #302b48;
+  --banner-core-text: #c4b8ff;
+  --banner-chip-bg: #302b48;
+  --banner-chip-border: #494263;
+  --banner-chip-text: #ded8f2;
   --shadow: none;
   background: var(--bg);
   color: var(--text);
@@ -109,7 +139,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea {
   font-size: 14px;
 }
 input::placeholder,textarea::placeholder {
-  color: #969aa6;
+  color: var(--placeholder);
 }
 input:focus,select:focus,textarea:focus {
   border-color: var(--primary)!important;
@@ -173,7 +203,7 @@ progress::-moz-progress-bar {
 }
 .btn.primary {
   background: var(--primary);
-  color: white;
+  color: var(--primary-contrast);
   box-shadow: 0 3px 6px #6152d61a;
 }
 .btn.primary:hover {
@@ -463,7 +493,7 @@ progress::-moz-progress-bar {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .12em;
-  color: #9b9fad;
+  color: var(--muted);
   margin: 39px 13px 14px;
 }
 .sidebar nav {
@@ -597,7 +627,7 @@ progress::-moz-progress-bar {
   gap: 8px;
   width: 285px;
   margin-left: auto;
-  color: #989cab;
+  color: var(--muted);
 }
 .header-search input {
   border: 0!important;
@@ -673,14 +703,14 @@ progress::-moz-progress-bar {
   justify-content: space-between;
   padding: 20px 40px;
   font-size: 10px;
-  color: #9296a2;
+  color: var(--muted);
 }
 .mobile-only {
   display: none;
 }
 .welcome-banner {
-  background: #eeecfc;
-  border: 1px solid #e6e2fb;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
   min-height: 228px;
   border-radius: 12px;
   padding: 29px 33px;
@@ -688,13 +718,13 @@ progress::-moz-progress-bar {
   justify-content: space-between;
   overflow: hidden;
   margin-bottom: 25px;
-  color: #353052;
+  color: var(--banner-text);
 }
 .banner-label {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .1em;
-  color: #7865bc;
+  color: var(--banner-label);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -707,12 +737,12 @@ progress::-moz-progress-bar {
   font-weight: 750;
 }
 .welcome-banner em {
-  color: #7462c8;
+  color: var(--banner-accent);
   font-style: normal;
 }
 .welcome-banner p {
   font-size: 12px;
-  color: #8a819f;
+  color: var(--banner-muted);
 }
 .welcome-banner .btn {
   margin-top: 18px;
@@ -726,7 +756,7 @@ progress::-moz-progress-bar {
   flex-shrink: 0;
 }
 .orbit {
-  border: 1px solid #d7d0f3;
+  border: 1px solid var(--banner-orbit-border);
   border-radius: 50%;
   position: absolute;
   left: 50%;
@@ -745,19 +775,19 @@ progress::-moz-progress-bar {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%,-50%) rotate(-9deg);
-  background: #fff;
+  background: var(--banner-core-bg);
   width: 92px;
   height: 92px;
   border-radius: 22px;
   display: grid;
   place-items: center;
-  color: #8673d3;
+  color: var(--banner-core-text);
   box-shadow: 0 12px 25px #7866b918;
 }
 .orbit-chip {
   position: absolute;
-  background: #ffffffed;
-  border: 1px solid #fff;
+  background: var(--banner-chip-bg);
+  border: 1px solid var(--banner-chip-border);
   box-shadow: 0 5px 12px #8973c60a;
   display: flex;
   align-items: center;
@@ -766,7 +796,7 @@ progress::-moz-progress-bar {
   font-weight: 550;
   border-radius: 8px;
   padding: 11px 14px;
-  color: #6c6089;
+  color: var(--banner-chip-text);
 }
 .orbit-chip.notes {
   top: 19px;
@@ -1725,7 +1755,7 @@ progress::-moz-progress-bar {
   align-items: center;
 }
 .marked {
-  color: #b78b23!important;
+  color: var(--marked)!important;
 }
 .question-panel h2 {
   font-size: 25px;
@@ -1982,10 +2012,16 @@ td {
   margin-bottom: 24px;
 }
 .onboarding {
+  position: relative;
   max-width: 1040px;
   padding: 100px 30px;
   margin: auto;
   text-align: center;
+}
+.onboarding-theme-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
 }
 .onboarding h1 {
   font-size: 42px;
@@ -2092,9 +2128,27 @@ td {
   font-size: 11px;
 }
 .auth-form-wrap {
+  position: relative;
   display: grid;
   place-items: center;
   padding: 55px;
+}
+.auth-theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+}
+.theme-toggle {
+  color: var(--muted);
+}
+.topbar > .theme-toggle {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.theme-toggle:hover {
+  background: var(--surface-alt);
+  color: var(--primary);
 }
 .auth-form {
   width: 100%;
@@ -2394,6 +2448,27 @@ td {
 .landing-footer strong {
   font-size: 18px;
   color: var(--text);
+}
+.recharts-cartesian-axis-tick-value,
+.recharts-label,
+.recharts-text,
+.recharts-legend-item-text {
+  fill: var(--muted);
+  color: var(--muted);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--border);
+}
+.recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow);
+  color: var(--text) !important;
+}
+.recharts-tooltip-label,
+.recharts-tooltip-item,
+.recharts-tooltip-item-list {
+  color: var(--text) !important;
 }
 @media(min-width:1500px) {
   .page {
@@ -3341,6 +3416,10 @@ td {
     min-height: 100dvh;
     padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
   }
+  .auth-theme-toggle {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
   .auth-form {
     max-width: 440px;
   }
@@ -3378,6 +3457,25 @@ td {
   }
   .landing-nav .btn {
     padding: 9px 10px;
+  }
+  .landing-nav {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .landing-nav > div {
+    gap: 6px;
+  }
+  .landing-nav .brand {
+    font-size: 15px;
+  }
+  .landing-nav .brand-mark {
+    width: 27px;
+    height: 28px;
+    margin-right: 6px;
+  }
+  .landing-nav > div > .theme-toggle {
+    width: 32px;
+    height: 32px;
   }
   .landing-hero h1 {
     font-size: 33px;

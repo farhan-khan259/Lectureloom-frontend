@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { AudioLines, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from 'lucide-react';
 import { useAuth } from '../store/Auth';
 import { errorMessage } from '../api/client';
-import { useToast } from '../components/UI';
+import { ThemeToggle, useToast } from '../components/UI';
 
 function AdminBrand() {
   return <Link to="/admin" className="brand"><span className="brand-mark"><AudioLines size={23} /></span>lectureloom<span className="brand-dot">.</span></Link>;
@@ -45,6 +45,7 @@ export default function AdminShell() {
       <header className="topbar">
         <button className="mobile-only icon-button" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu /></button>
         <span className="topbar-caption">Administrator workspace</span>
+        <ThemeToggle />
       </header>
       <main className="page"><Outlet /></main>
       <footer className="app-footer">Lectureloom · Administrator console</footer>
